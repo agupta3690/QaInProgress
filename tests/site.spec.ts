@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 test('homepage, categories, article and theme', async ({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Engineering quality in the age of AI.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Engineering Quality in the age of AI.',exact:true})).toBeVisible();
   await expect(page.locator('.site-header .wordmark')).toHaveText('qainprogress.');
   await expect(page.locator('.site-header .brand-ai')).toHaveText('ai');
   await page.getByRole('navigation').getByRole('link',{name:'Automate'}).click();
