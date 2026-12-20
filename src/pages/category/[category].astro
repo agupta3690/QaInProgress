@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { articles, categories, url } from '../../lib/site';
+export function getStaticPaths(){ return categories.map(c=>({params:{category:c.slug},props:{category:c}})); }
+const {category} = Astro.props;
+const all = (await articles()).filter(a=>a.data.category===category.name);
+---
+<Base title={category.name} description={category.description}>
+  <section class="shell page-intro"><a class="back-link" href={url('articles/')}>← All articles</a><h1>{category.name}<span class="accent">.</span></h1><p>{category.description}</p></section>
+  <section class="shell bottom-section">{category.slug==='labs'&&<p><a class="text-link" href={url('labs/')}>Explore interactive tools →</a></p>}<div class="article-grid">{all.map(article=><ArticleCard article={article}/>)}</div>{!all.length&&<p class="empty">No articles yet.</p>}</section>
+</Base>

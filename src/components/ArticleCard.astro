@@ -1,0 +1,18 @@
+---
+import { articleUrl, dateLabel, readingTime } from '../lib/site';
+import type { CollectionEntry } from 'astro:content';
+interface Props { article: CollectionEntry<'articles'> }
+const { article } = Astro.props;
+const {title,description,category,date,tags} = article.data;
+---
+<article class="article-card" data-category={category.toLowerCase()} data-article data-search={(title+' '+description+' '+category+' '+tags.join(' ')).toLowerCase()}>
+  <div class="card-art" data-category={category.toLowerCase()} aria-hidden="true">
+    {category==='Automate' ? <div class="mini-code"><span>test(<b>'checkout'</b>, async () =&gt; &#123;</span><span>&nbsp; await expect(button).toBeVisible();</span><span class="mini-green">&nbsp; ✓ all assertions passed</span><span>&#125;);</span></div> : category==='Engineer' ? <div class="pipeline"><i>CI</i><span>→</span><i>GRID</i><span>→</span><i>REPORT</i></div> : category==='Intelligence' ? <div class="ai-flow"><span>Prompt</span><b>✧</b><span>Evaluate</span></div> : category==='Lead' ? <div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:77%"></i><i style="height:100%"></i></div> : <div class="mini-code"><span>&#123; <b>"expected"</b>: true &#125;</span><span class="mini-green">+ actual: true</span><span>✓ no differences</span></div>}
+  </div>
+  <div class="card-body">
+    <div class="eyebrow accent">{category}</div>
+    <h3><a href={articleUrl(article)}>{title}</a></h3>
+    <p>{description}</p>
+    <div class="article-meta"><span>{dateLabel(date)}</span><span>·</span><span>{readingTime(article.body)} min read</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+  </div>
+</article>

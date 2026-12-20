@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import {url} from '../lib/site';
+---
+<Base title="Page not found" noindex><section class="shell page-intro bottom-section"><div class="eyebrow accent">404</div><h1>Page not found.</h1><p>The page may have moved or no longer exists.</p><div class="hero-actions"><a class="btn primary" href={url()}>Back to home →</a><a class="btn secondary" href={url('articles/')}>Browse articles</a></div></section></Base>

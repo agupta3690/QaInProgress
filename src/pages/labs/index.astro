@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { articles, url } from '../../lib/site';
+const all=(await articles()).filter(a=>a.data.category==='Labs');
+---
+<Base title="Labs" description="Free, browser-based quality engineering utilities and hands-on experiments.">
+<section class="shell page-intro"><div class="eyebrow accent">Hands-on quality engineering</div><h1>Labs<span class="accent">.</span></h1><p>Experiment with small, practical tools built for the everyday work of an SDET.</p></section>
+<section class="shell bottom-section"><div class="feature-strip lab-strip"><div><h2>JSON comparison</h2><p>Compare expected and actual JSON by value and path, without sending data to a server.</p></div><a class="btn primary" href={url('labs/json-diff/')}>Open tool →</a></div></section>
+<section class="shell bottom-section"><div class="section-head"><h2>Lab notes</h2></div><div class="article-grid">{all.map(article=><ArticleCard article={article}/>)}</div></section>
+</Base>

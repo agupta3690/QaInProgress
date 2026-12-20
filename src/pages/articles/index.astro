@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { articles } from '../../lib/site';
+const all = await articles();
+---
+<Base title="Articles" description="Browse practical articles on test automation, software quality engineering, AI and engineering leadership.">
+  <section class="shell page-intro"><div class="eyebrow accent">The journal</div><h1>Articles</h1><p>Explore ideas, frameworks and field notes for quality engineering.</p></section>
+  <section class="shell bottom-section"><div class="search-panel" id="search"><label for="article-search">Search articles</label><input id="article-search" type="search" placeholder="Try Playwright, CI/CD or evaluation..." autocomplete="off"/><p class="muted" id="search-status" aria-live="polite">{all.length} articles</p></div><div class="article-grid">{all.map(article=><ArticleCard article={article}/>)}</div><div id="empty-search" class="empty" hidden>No articles found. Try a different keyword.</div></section>
+</Base>
+<script>
+  const field = document.querySelector<HTMLInputElement>('#article-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-article]')];
+  const status = document.querySelector('#search-status');
+  const empty = document.querySelector<HTMLElement>('#empty-search');
+  const filter = () => { const q = field?.value.trim().toLowerCase() || ''; let count=0; cards.forEach(c=>{const show=q.split(/\s+/).every(term=>c.dataset.search?.includes(term)); c.hidden=!show; if(show)count++;}); if(status)status.textContent=count+' article'+(count===1?'':'s'); if(empty)empty.hidden=count!==0; };
+  field?.addEventListener('input',filter);
+  if(location.hash==='#search')field?.focus();
+</script>

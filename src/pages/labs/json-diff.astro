@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+---
+<Base title="JSON comparison utility" description="Compare expected and actual JSON locally in your browser. Identify added, removed and changed paths.">
+<section class="shell page-intro"><a class="back-link" href={url('labs/')}>← Labs</a><h1>JSON comparison</h1><p>Compare response payloads by value. Object key order is ignored; array order is preserved. Your inputs stay in this browser tab.</p></section>
+<section class="shell bottom-section"><div class="lab-panel"><form id="diff-form"><div class="editor-grid"><label>Expected JSON<textarea id="expected" spellcheck="false" required set:text={JSON.stringify({status:"ok",count:2,items:["a","b"]},null,2)}></textarea></label><label>Actual JSON<textarea id="actual" spellcheck="false" required set:text={JSON.stringify({status:"ok",count:3,items:["a","b","c"]},null,2)}></textarea></label></div><div class="tool-actions"><button class="btn primary" type="submit">Compare JSON →</button><button class="btn secondary" id="format" type="button">Format both</button><button class="btn secondary" id="clear" type="button">Clear</button></div></form><pre id="result" class="result-box" role="status" aria-live="polite">Compare the sample payloads to see their differences.</pre></div></section>
+</Base>
+<script src="../../scripts/json-diff.ts"></script>

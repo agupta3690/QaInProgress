@@ -1,0 +1,8 @@
+
+import {compareJSON} from '../lib/diff';
+const expected=document.querySelector<HTMLTextAreaElement>('#expected')!,actual=document.querySelector<HTMLTextAreaElement>('#actual')!,result=document.querySelector<HTMLPreElement>('#result')!;
+const show=(text:string,state='')=>{result.textContent=text;result.dataset.state=state;};
+const parse=(field:HTMLTextAreaElement,label:string)=>{try{if(field.value.length>500000)throw new Error('Input exceeds 500,000 characters');return JSON.parse(field.value);}catch(e){throw new Error(label+': '+(e instanceof Error?e.message:String(e)));}};
+document.querySelector('#diff-form')?.addEventListener('submit',e=>{e.preventDefault();try{const differences=compareJSON(parse(expected,'Expected JSON'),parse(actual,'Actual JSON'));show(differences.length?differences.length+' difference(s)\n\n'+differences.map(d=>d.kind.toUpperCase()+' '+d.path+(d.kind!=='added'?'\n  expected: '+JSON.stringify(d.expected):'')+(d.kind!=='removed'?'\n  actual:   '+JSON.stringify(d.actual):'')).join('\n\n'):'No differences. Payloads are equivalent.','success');}catch(e){show(e instanceof Error?e.message:String(e),'error');}});
+document.querySelector('#format')?.addEventListener('click',()=>{try{const a=parse(expected,'Expected JSON'),b=parse(actual,'Actual JSON');expected.value=JSON.stringify(a,null,2);actual.value=JSON.stringify(b,null,2);show('Formatted both inputs. Compare to refresh results.');}catch(e){show(e instanceof Error?e.message:String(e),'error');}});
+document.querySelector('#clear')?.addEventListener('click',()=>{expected.value='';actual.value='';show('Enter two JSON payloads to compare.');expected.focus();});
